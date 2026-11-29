@@ -278,14 +278,6 @@ fn flag(on: Bool, bit: Int) -> Int
         return bit
     0
 
-// `v` held to the range `lo` to `hi`.
-fn clamp(v: Int, lo: Int, hi: Int) -> Int
-    if v < lo
-        return lo
-    if v > hi
-        return hi
-    v
-
 // ── Identity ─────────────────────────────────────────────────────────
 
 // CHIP_ID as a `DeviceId`, or `None` when no part answers or the part is in
@@ -431,7 +423,7 @@ pub fn comp_z(z1: Int, z2: Int, z3: Int, z4: Int, xyz1: Int, raw: Int, rhall: In
     let den = z2 + c4
     if den == 0
         return OVERFLOW_NT
-    let r = clamp((c2 - c1) / den, -32767, 32767)
+    let r = int.clamp((c2 - c1) / den, -32767, 32767)
     r * 125 / 2
 
 // The three axes in nanotesla from the raw values and the trim data.
@@ -573,7 +565,7 @@ pub fn rep_z_read<P: Bmm150Port>(p: P) -> Int [hw]
 // Sets the repetitions: `nxy` is held to an odd number from 1 to 511 and `nz`
 // to 1 to 256, the values the registers can hold.  Whether the part took it.
 pub fn rep_write<P: Bmm150Port>(p: P, nxy: Int, nz: Int) -> Bool [hw]
-    p.write_reg_verified(REP_XY, clamp((nxy - 1) / 2, 0, 255)) and p.write_reg_verified(REP_Z, clamp(nz - 1, 0, 255))
+    p.write_reg_verified(REP_XY, int.clamp((nxy - 1) / 2, 0, 255)) and p.write_reg_verified(REP_Z, int.clamp(nz - 1, 0, 255))
 
 // The repetitions on X and Y of a preset (Table 3): 3, 9, 15 and 47.
 pub fn preset_xy(pr: BmmPreset) -> Int

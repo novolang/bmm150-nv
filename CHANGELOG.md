@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-11-29
+
+The temperature-compensation arithmetic and `rep_write` call `int.clamp` in place of the private `clamp`, 8 lines.  No signature and no answer changed; the image of the reading program is the same size.  The package needs novo-lang 0.26.3 or later, the release that carries `int.clamp`.
+
 ## 0.2.0 — 2026-11-24
 
 The register reads and writes, and the bus set-up, are devices-nv's `RegPort` and `wiring_*` functions, and `Bmm150Port` is smaller by them.  The release depends on devices-nv 0.4.1.
